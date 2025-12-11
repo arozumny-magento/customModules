@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author    Trellis Team
+ * @copyright Copyright © 2024 Trellis (https://trellis.co)
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="hyva_modal"/>
+    <update handle="hyva_form_validation"/>
+    <body>
+        <referenceBlock name="extra_actions">
+            <block name="request-a-quote-button" template="Trellis_RequestQuote::modal/button.phtml"/>
+        </referenceBlock>
+        <referenceContainer name="content">
+            <block name="request-a-quote-modal" template="Trellis_RequestQuote::request-a-quote-modal.phtml" after="-">
+                <container name="form.additional.info" label="Form Additional Info">
+                    <block class="Magento\ReCaptchaUi\Block\ReCaptcha"
+                           name="recaptcha"
+                           after="-"
+                           template="Magento_ReCaptchaFrontendUi::recaptcha.phtml"
+                           ifconfig="recaptcha_frontend/type_for/request_quote">
+                        <arguments>
+                            <argument name="recaptcha_for" xsi:type="string">reqiust_quote</argument>
+                            <argument name="jsLayout" xsi:type="array">
+                                <item name="components" xsi:type="array">
+                                    <item name="recaptcha" xsi:type="array">
+                                        <item name="component" xsi:type="string">Magento_ReCaptchaFrontendUi/js/reCaptcha</item>
+                                    </item>
+                                </item>
+                            </argument>
+                        </arguments>
+                    </block>
+                </container>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

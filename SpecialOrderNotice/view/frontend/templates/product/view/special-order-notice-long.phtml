@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Trellis\SpecialOrderNotice\Block\Message;
+use Hyva\Theme\ViewModel\HeroiconsSolid;
+use Magento\Framework\Escaper;
+
+/** @var ViewModelRegistry $viewModels */
+/** @var Message $block */
+/** @var Escaper $escaper */
+
+if ($block->showMessage()):
+
+$heroiconsSolid = $viewModels->require(HeroiconsSolid::class);
+$storeSpecialOrderNoticeLongMessage = $block->getStoreLongMessage();
+
+if (!empty($storeSpecialOrderNoticeLongMessage)):
+?>
+
+<div class="text-sm leading-5 font-semibold text-gray-800 flex">
+    <span class="text-amber-500 self-center"><?= $heroiconsSolid->exclamationCircleHtml("fill-amber-500 mr-2", 22, 22, ['aria-hidden' => 'true']) ?></span>
+    <span class="self-center"><?= $escaper->escapeHtml(__($storeSpecialOrderNoticeLongMessage)) ?></span>
+</div>
+
+<?php endif;
+endif;

@@ -1,0 +1,106 @@
+//
+//  Request Quote Module Styles
+//  _____________________________________________
+
+/** Style Variables **/
+@color__gray-600: #525352;
+@color__gray-700: #444544;
+@color__gray-800: #353635;
+@color__slate-50: #F7F7F9;
+@color__slate-300: #CED1D7;
+@color__blue-500: #2251DF;
+
+@font-family: 'Roboto FLex', 'Helvetica Neue';
+
+.request-quote {
+    strong {
+        font-weight: 500;
+    }
+
+    a {
+        color: @color__blue-500;
+    }
+
+    h1 {
+        font-family: @font-family;
+        color: @color__gray-800;
+        border-bottom: 1px solid @color__slate-300;
+        padding-bottom: 8px;
+        margin: 32px 0 0;
+        font-size: 24px;
+        line-height: 32px;
+        font-weight: 500;
+    }
+
+    h3 {
+        color: @color__gray-700;
+        margin-top: 32px;
+        margin-bottom: 16px;
+        font-weight: 500;
+    }
+
+    p {
+        color: @color__gray-600;
+        font-size: 16px;
+        line-height: 24px;
+        margin: 0;
+        padding: 0;
+    }
+
+    table {
+        width: 100%;
+
+        &.main {
+            width: 636px;
+        }
+    }
+
+    th {
+        padding-bottom: 8px;
+        border-bottom: 1px solid @color__slate-300;
+    }
+
+    .items-details {
+        margin-top: 32px;
+    }
+
+    .address-details {
+        width: 50%;
+    }
+
+    .email-items {
+        width: 100%;
+
+        tr {
+            td {
+                padding-bottom: 16px;
+            }
+        }
+
+        .first-row {
+            td {
+                padding-top: 16px;
+            }
+        }
+
+        th {
+            padding-right: 8px;
+            padding-bottom: 8px;
+        }
+
+        th, td {
+            width: 25%;
+        }
+    }
+
+    .message-info {
+        td {
+            h3 {
+                margin-top: 32px;
+            }
+
+            background: none;
+            padding: 0;
+        }
+    }
+}

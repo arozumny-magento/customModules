@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author    Trellis Team
+ * @copyright Copyright © 2024 Trellis (https://trellis.co)
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd"
+      label="Email Request Quote Items List" design_abstraction="custom">
+
+    <body>
+        <block class="Trellis\RequestQuote\Block\Email\Items" name="items"
+               template="Trellis_RequestQuote::email/items.phtml" cacheable="false"/>
+    </body>
+</page>

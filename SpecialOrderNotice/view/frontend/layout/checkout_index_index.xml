@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author Trellis Team
+ * @copyright Copyright © Trellis (https://www.trellis.co)
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&amp;family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;display=swap" src_type="url" />
+        <css src="Trellis_SpecialOrderNotice::css/special_order_notice.css" />
+    </head>
+    <body>
+        <referenceBlock name="checkout.root">
+            <arguments>
+                <argument name="jsLayout" xsi:type="array">
+                    <item name="components" xsi:type="array">
+                        <item name="checkout" xsi:type="array">
+                            <item name="children" xsi:type="array">
+                                <item name="sidebar" xsi:type="array">
+                                    <item name="children" xsi:type="array">
+                                        <item name="summary" xsi:type="array">
+                                            <item name="children" xsi:type="array">
+                                                <item name="cart_items" xsi:type="array">
+                                                    <item name="children" xsi:type="array">
+                                                        <item name="special_order_notice_message" xsi:type="array">
+                                                            <item name="component" xsi:type="string">Trellis_SpecialOrderNotice/js/view/message</item>
+                                                            <item name="displayArea" xsi:type="string">special_order_notice_message</item>
+                                                        </item>
+                                                    </item>
+                                                </item>
+                                            </item>
+                                        </item>
+                                    </item>
+                                </item>
+                            </item>
+                        </item>
+                    </item>
+                </argument>
+            </arguments>
+        </referenceBlock>
+        <referenceContainer name="header.panel.wrapper" remove="true"/>
+        <referenceContainer name="minicart" remove="true"/>
+        <referenceContainer name="top.search" remove="true"/>
+        <referenceBlock name="footer" remove="true"/>
+    </body>
+</page>

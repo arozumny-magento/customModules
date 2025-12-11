@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author Trellis Team
+ * @copyright Copyright © Trellis (https://www.trellis.co)
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <wen_customer_messaging>
+            <special_order_notice>
+                <short>This is a special order item. Please allow additional lead time for fulfillment.</short>
+                <long>This is a special order item. Please allow additional lead time for fulfillment.</long>
+            </special_order_notice>
+        </wen_customer_messaging>
+    </default>
+</config>
+

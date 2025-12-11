@@ -1,0 +1,8 @@
+<?php
+
+use Trellis\PricingDisclaimer\Helper\Message;
+
+/** @var Message $disclaimerHelper */
+$disclaimerHelper = $this->helper(Message::class);
+
+echo $disclaimerHelper->getDisclaimerMessage();

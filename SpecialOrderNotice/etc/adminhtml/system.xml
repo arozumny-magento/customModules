@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author Trellis Team
+ * @copyright Copyright © Trellis (https://www.trellis.co)
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="wen_customer_messaging" showInDefault="1" showInWebsite="1" showInStore="1" sortOrder="0" translate="label">
+            <label>Customer Messaging</label>
+            <tab>wen</tab>
+            <resource>Magento_Catalog::config_catalog</resource>
+            <group id="special_order_notice" translate="label" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Special Order Notice</label>
+                <field id="short" translate="label" type="textarea" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Short Special Order Notice</label>
+                    <config_path>wen_customer_messaging/special_order_notice/short</config_path>
+                </field>
+                <field id="long" translate="label" type="textarea" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Long Special Order Notice</label>
+                    <config_path>wen_customer_messaging/special_order_notice/long</config_path>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
+

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author Trellis Team
+ * @copyright Copyright © Trellis (https://www.trellis.co)
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="wen" sortOrder="900" translate="label">
+            <label>Walter E. Nelson</label>
+        </tab>
+        <tab id="trellis" sortOrder="1000" translate="label">
+            <label>Trellis</label>
+        </tab>
+    </system>
+</config>
+

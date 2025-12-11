@@ -1,0 +1,10 @@
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd"
+>
+    <event name="hyva_config_generate_before">
+        <observer name="RequestQuote" instance="Trellis\RequestQuote\Observer\RegisterModuleForHyvaConfig"/>
+    </event>
+    <event name="controller_action_predispatch_request_quote_form_submitRequest">
+        <observer name="recaptcha_on_request_quote" instance="Trellis\RequestQuote\Observer\RequestQuoteFormObserver"/>
+    </event>
+</config>
