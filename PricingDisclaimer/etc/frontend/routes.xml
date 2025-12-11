@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author    Trellis Team
+ * @copyright Copyright © 2024 Trellis (https://trellis.co)
+ */
+ -->
+<config
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
+    <router id="standard">
+        <route id="pricing" frontName="pricing">
+            <module name="Trellis_Pricing" />
+        </route>
+    </router>
+</config>

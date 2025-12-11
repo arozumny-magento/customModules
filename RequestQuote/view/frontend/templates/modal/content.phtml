@@ -1,0 +1,654 @@
+<?php
+/**
+ * @author    Trellis Team
+ * @copyright Copyright © 2024 Trellis (https://trellis.co)
+ */
+
+declare(strict_types=1);
+
+use Magento\Framework\View\Element\Template;
+use Magento\Framework\Escaper;
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Hyva\Theme\ViewModel\Modal;
+
+/**
+ * @var Template $block
+ * @var Escaper $escaper
+ * @var ViewModelRegistry $viewModels
+ * @var HeroiconsOutline $heroicons
+ * @var Modal $modalViewModel
+ */
+
+$_displayAll = $block->getConfig('general/region/display_all');
+$modalViewModel = $viewModels->require(Modal::class);
+$heroicons = $viewModels->require(HeroiconsOutline::class);
+?>
+
+<div x-data="requestQuote()"
+     x-bind="eventListeners()"
+     @private-content-loaded.window="receiveCustomerData($event.detail.data)"
+     class="relative w-full"
+>
+    <h2 class="font-semibold text-xl text-gray-800">
+        <?= $escaper->escapeHtml(__('Request a Quote')) ?>
+    </h2>
+
+    <button
+        type="button"
+        @click="cancel"
+        aria-label="<?= $escaper->escapeHtmlAttr(__('Close')) ?>"
+        title="<?= $escaper->escapeHtmlAttr(__('Close')) ?>"
+        class="absolute top-0 right-0 p-0 mt-1 text-gray-300 transition-colors hover:text-black"
+    >
+        <?= $heroicons->xHtml('', 24, 24, ['aria-hidden' => 'true']) ?>
+    </button>
+
+    <div x-data="hyva.modal()">
+
+        <form method="post"
+              id="reqiust_quote"
+              x-ref="createForm"
+              x-data="hyva.formValidation($el)"
+              @submit.prevent="submitQuoteRequest()"
+              class="w-full"
+              action="<?= $escaper->escapeJs($block->getUrl('request_quote/form/submitRequest')) ?>"
+        >
+            <?= $block->getBlockHtml('formkey') ?>
+
+            <fieldset class="user-info fieldset">
+                <h3 class="text-lg font-medium mb-4">
+                    <?= $escaper->escapeHtml(__('Your Information')) ?>
+                </h3>
+                <div class="fields flex flex-wrap">
+
+                    <div class="field full-width" x-show="requestQuote && requestQuote.company_location && requestQuote.company_location.bill_to_account">
+                        <p><?= __('Customer ID:') ?> <span x-text="requestQuote && requestQuote.company_location && requestQuote.company_location.bill_to_account"></span></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="first-name" class="label request-quote-label">
+                            <?= $escaper->escapeHtml(__('First-name')) ?>
+                            <span class="text-red-600">*</span>
+                        </label>
+
+                        <div class="control">
+                            <input type="text"
+                                   autocomplete="given-name"
+                                   id="first-name"
+                                   name="firstname"
+                                   class="form-input input-text"
+                                   placeholder="<?= $escaper->escapeHtml(__('First-name *')) ?>"
+                                   minlength="1"
+                                   maxlength="40"
+                                   @input.debounce.300="updateRequestForm($event)"
+                                   required
+                                   :value="requestQuote && requestQuote.customer && requestQuote.customer.firstname"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="last-name" class="label request-quote-label">
+                            <?= $escaper->escapeHtml(__('Last-name')) ?>
+                            <span class="text-red-600">*</span>
+                        </label>
+
+                        <div class="control">
+                            <input type="text"
+                                   id="last-name"
+                                   autocomplete="family-name"
+                                   name="lastname"
+                                   class="form-input input-text"
+                                   placeholder="<?= $escaper->escapeHtml(__('Last-name *')) ?>"
+                                   minlength="1"
+                                   maxlength="40"
+                                   @input.debounce.300="updateRequestForm($event)"
+                                   :value="requestQuote && requestQuote.customer && requestQuote.customer.lastname"
+                                   required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="email-address" class="label request-quote-label">
+                            <?= $escaper->escapeHtml(__('Email Address')) ?>
+                            <span class="text-red-600">*</span>
+                        </label>
+
+                        <div class="control">
+                            <input type="email"
+                                   id="email-address"
+                                   autocomplete="email"
+                                   class="form-input input-text"
+                                   name="email"
+                                   placeholder="<?= $escaper->escapeHtml(__('Email Address *')) ?>"
+                                   minlength="1"
+                                   maxlength="40"
+                                   @input.debounce.300="updateRequestForm($event)"
+                                   :value="requestQuote && requestQuote.customer && requestQuote.customer.email"
+                                   required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="company-name" class="label request-quote-label">
+                            <?= $escaper->escapeHtml(__('Company Name')) ?>
+                            <span class="text-red-600">*</span>
+                        </label>
+
+                        <div class="control">
+                            <input type="text"
+                                   id="company-name"
+                                   name="company"
+                                   autocomplete="organization"
+                                   class="form-input input-text"
+                                   placeholder="<?= $escaper->escapeHtml(__('Company Name *')) ?>"
+                                   minlength="1"
+                                   maxlength="40"
+                                   @input.debounce.300="updateRequestForm($event)"
+                                   :value="requestQuote && requestQuote.shippingData && requestQuote.shippingData.company"
+                                   required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="phone-number" class="label request-quote-label">
+                            <?= $escaper->escapeHtml(__('Phone Number')) ?>
+                            <span class="text-red-600">*</span>
+                        </label>
+
+                        <div class="control">
+                            <input type="text"
+                                   id="phone-number"
+                                   name="telephone"
+                                   autocomplete="tel"
+                                   class="form-input input-text"
+                                   placeholder="<?= $escaper->escapeHtml(__('Phone Number *')) ?>"
+                                   minlength="1"
+                                   maxlength="40"
+                                   @input.debounce.300="updateRequestForm($event)"
+                                   :value="requestQuote && requestQuote.shippingData && requestQuote.shippingData.telephone"
+                                   required
+                            >
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="shipping-address fieldset">
+                <h3 class="text-lg font-medium mb-4">
+                    <?= $escaper->escapeHtml(__('Shipping Address')) ?>
+                </h3>
+                <div class="fields flex flex-wrap">
+                    <div class="field street required">
+                        <label for="street_1" class="label">
+                            <span><?= /* @noEscape */ __('Address') ?></span>
+                            <span class="text-red-600">*</span>
+                        </label>
+                        <div class="control">
+                            <input type="text"
+                                   name="street"
+                                   autocomplete="street-address"
+                                   value="<?= $escaper->escapeHtmlAttr($block->getStreetLine(1)) ?>"
+                                   title="<?= /* @noEscape */ __('Address') ?>"
+                                   placeholder="<?= /* @noEscape */ __('Address *') ?>"
+                                   id="address"
+                                   @input.debounce.300="updateRequestForm($event)"
+                                   :value="requestQuote && requestQuote.shippingData && requestQuote.shippingData.street"
+                                   required
+                                   class="form-input input-text"/>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="apt-suite" class="label">
+                            <?= $escaper->escapeHtml(__('Apt/Suite')) ?>
+                        </label>
+
+                        <div class="control">
+                            <input type="text"
+                                   id="apt-suite"
+                                   name="apt_suite"
+                                   autocomplete="address-line2"
+                                   class="form-input input-text"
+                                   placeholder="<?= $escaper->escapeHtml(__('Apt/Suite')) ?>"
+                                   minlength="1"
+                                   maxlength="40"
+                                   @input.debounce.300="updateRequestForm($event)"
+                                   :value="requestQuote && requestQuote.shippingData && requestQuote.shippingData.apt_suite"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="field city required">
+                        <label class="label" for="city">
+                            <span><?= $escaper->escapeHtmlAttr(__('City')) ?></span>
+                            <span class="text-red-600">*</span>
+                        </label>
+                        <div class="control">
+                            <input type="text"
+                                   name="city"
+                                   autocomplete="address-level2"
+                                   value=""
+                                   title="<?= $escaper->escapeHtmlAttr(__('City')) ?>"
+                                   placeholder="<?= $escaper->escapeHtmlAttr(__('City *')) ?>"
+                                   class="form-input input-text"
+                                   id="city"
+                                   @input.debounce.300="updateRequestForm($event)"
+                                   :value="requestQuote && requestQuote.shippingData && requestQuote.shippingData.city"
+                                   required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="field" name="shippingAddress.region_id">
+                            <label class="label" for="request_region_id">
+                                <span><?= $escaper->escapeHtmlAttr(__('State')) ?></span>
+                                <span class="text-red-600">*</span>
+                            </label>
+                                <select class="form-select w-full"
+                                        id="request_region_id"
+                                        name="region_id"
+                                        autocomplete="address-level3"
+                                        @change.debounce.300="updateRequestForm($event)"
+                                >
+                                    <option value="">
+                                        <?= $escaper->escapeHtml(__('State *')) ?>
+                                    </option>
+                                    <template x-for="region in getAvailableRegions()" :key="region.id">
+                                        <option :data-code="region.code"
+                                                :value="region.id"
+                                                x-text="region.name"
+                                                :selected="requestQuote && requestQuote.shippingData && region.id == requestQuote.shippingData.region_id"></option>
+                                    </template>
+                                </select>
+                    </div>
+
+                    <div class="field zip required">
+                        <label class="label" for="zip">
+                            <?php __('Zipcode') ?>
+                        </label>
+                        <div class="control">
+                            <input type="text"
+                                   name="postcode"
+                                   autocomplete="postal-code"
+                                   value=""
+                                   title="<?= __('Zipcode') ?>"
+                                   placeholder="<?= __('Zipcode *') ?>"
+                                   id="zip"
+                                   required
+                                   @input.debounce.300="updateRequestForm($event)"
+                                   :value="requestQuote && requestQuote.shippingData && requestQuote.shippingData.postcode"
+                                   class="input-text form-input validate-zip-international">
+                        </div>
+                    </div>
+
+                    <div class="field state-contract-number required">
+                        <label class="label" for="state-contract-number">
+                            <?php __('State Contract Number') ?>
+                        </label>
+                        <div class="control">
+                            <input type="text"
+                                   name="contract_number"
+                                   value=""
+                                   title="<?= __('State Contract Number') ?>"
+                                   placeholder="<?= __('State Contract Number') ?>"
+                                   id="state-contract-number"
+                                   @input.debounce.300="updateRequestForm($event)"
+                                   :value="requestQuote && requestQuote.shippingData && requestQuote.shippingData.contract_number"
+                                   class="input-text form-input">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="cart-items fieldset">
+                <h3 class="text-lg font-medium mb-4 flex justify-between items-center text-gray-500">
+                    <?= $escaper->escapeHtml(__('Cart Items')) ?>
+                    <a href="<?= $this->getUrl('checkout/cart', ['_secure' => true]); ?>" class="text-base text-blue-600 underline hover:no-underline" title="<?= __('Edit Cart') ?>"><?= __('Edit Cart') ?></a>
+                </h3>
+
+                <div class="cart-items-list" x-show="getCartItems()">
+                    <div class="heading">
+                        <span><?= __('SKU') ?></span>
+                        <span><?= __('Description') ?></span>
+                        <span><?= __('UOM') ?></span>
+                        <span><?= __('Qty') ?></span>
+                    </div>
+                    <template x-for="item in getCartItems()">
+                        <div class="row">
+                            <span class="sku-col">
+                                <span class="row-heading"><?= __('SKU') ?></span>
+                                <span x-html="item.product_sku"></span>
+                            </span>
+                            <span class="description-col">
+                                <span class="row-heading"><?= __('Description') ?></span>
+                                <span x-text="item.product_name"></span>
+                            </span>
+                            <span class="uom-col">
+                                <span class="row-heading"><?= __('UOM') ?></span>
+                                <span x-text="getItemUom(item)"></span>
+                            </span>
+                            <span class="qty-col">
+                                <span class="row-heading"><?= __('Qty') ?></span>
+                                <span x-html="item.qty"></span>
+                            </span>
+                        </div>
+                    </template>
+                </div>
+            </fieldset>
+
+            <fieldset class="additional-items fieldset">
+                <h3 class="text-lg font-medium mb-4 flex justify-between items-center text-gray-700">
+                    <?= $escaper->escapeHtml(__('Additional Items')) ?>
+                </h3>
+
+                <div>
+                        <template x-for="(item, index) in getAdditionalItems()" :key="index" >
+                            <div class="additional-item fields">
+                                <div class="field state-contract-number required">
+                                    <div class="control">
+                                        <input type="text"
+                                               name="part_number"
+                                               title="<?= __('Item SKU / Part Number') ?>"
+                                               placeholder="<?= __('Item SKU / Part Number *') ?>"
+                                               @input.debounce.300="updateCustomItemForm($event, index)"
+                                               :value="item && item.part_number"
+                                               required
+                                               class="input-text form-input">
+                                    </div>
+                                </div>
+                                <div class="field state-contract-number required">
+                                    <div class="control">
+                                        <input type="text"
+                                               name="manufacturer"
+                                               title="<?= __('Item Manufacturer *') ?>"
+                                               placeholder="<?= __('Item Manufacturer *') ?>"
+                                               @input.debounce.300="updateCustomItemForm($event, index)"
+                                               :value="item && item.manufacturer"
+                                               required
+                                               class="input-text form-input">
+                                    </div>
+                                </div>
+                                <div class="field state-contract-number required">
+                                    <div class="control">
+                                        <input type="text"
+                                               name="description"
+                                               title="<?= __('Item Description / Additional Details') ?>"
+                                               placeholder="<?= __('Item Description / Additional Details') ?>"
+                                               @input.debounce.300="updateCustomItemForm($event, index)"
+                                               :value="item && item.description"
+                                               class="input-text form-input">
+                                    </div>
+                                </div>
+                                <div class="field flex justify-between">
+                                    <div class="required w-full">
+                                        <div class="control">
+                                            <input type="text"
+                                                   name="qty"
+                                                   title="<?= __('Item Qty') ?>"
+                                                   placeholder="<?= __('Item Qty *') ?>"
+                                                   @input.debounce.300="updateCustomItemForm($event, index)"
+                                                   :value="item && item.qty"
+                                                   required
+                                                   class="input-text form-input">
+                                        </div>
+                                    </div>
+                                    <span class="btn ml-3 max-w-fit btn-primary p-3 h-11 cursor-pointer" @click.stop="removeAdditionalItem(index)">
+                                        <?= $heroicons->trashHtml("text-white", 24, 24) ?>
+                                    </span>
+                                </div>
+                            </div>
+                        </template>
+                    <button
+                        @click="addNewCustomItem()"
+                        type="button"
+                        class="btn btn-primary"
+                    >
+                        <?= __('Add Another Item') ?>
+                    </button>
+                </div>
+            </fieldset>
+
+            <fieldset class="flex flex-col">
+                <textarea name="inquiry_comment"
+                    class="inquiry-comment"
+                    @input.debounce.300="updateRequestForm($event)"
+                    x-text="getInquiryComment()"
+                    placeholder="<?= __('Inquiry Comment') ?>"
+                ></textarea>
+                <button type="submit" class="btn btn-primary submit-btn" >
+                    <?= __('Request a Quote') ?>
+                </button>
+            </fieldset>
+        </form>
+    </div>
+</div>
+<script>
+    function requestQuote() {
+        return {
+            url: '<?= $escaper->escapeJs($block->getUrl('request_quote/form/submitRequest')) ?>',
+            data: null,
+            requestQuote: null,
+            cartData: null,
+            directoryData: null,
+
+            updateRequestForm(event){
+                this.onChange(event);
+                this.updateCustomerData(event.target);
+                this.updateShippingData(event.target);
+                this.updateComment(event.target);
+            },
+            updateCustomItemForm(event, index){
+                this.onChange(event);
+                if (event.target && event.target.name && event.target.value) {
+                    let name = event.target.name;
+
+                    this.requestQuote.customItems[index][name] = event.target.value;
+                    this.saveToCustomerSectionData(this.requestQuote);
+                }
+            },
+            updateCustomerData(element){
+                if (!element || !element.value || !element.name)  {
+                    return false;
+                }
+
+                let requiredFields = ['firstname', 'lastname', 'email'];
+
+                if (requiredFields.includes(element.name)) {
+                    const customer = {'customer': {}};
+                    customer.customer[element.name] = element.value ;
+
+                    this.saveToCustomerSectionData(customer);
+                }
+            },
+            updateComment(element){
+                if (!element || !element.value || !element.name)  {
+                    return false;
+                }
+
+                let requiredFields = ['inquiry_comment'];
+
+                if (requiredFields.includes(element.name)) {
+                    const inquiryComment = {
+                        'inquiryComment': element.value
+                    };
+                    this.saveToCustomerSectionData(inquiryComment);
+                }
+            },
+            updateShippingData(element){
+                if (!element || !element.value || !element.name)  {
+                    return false;
+                }
+
+                let requiredFields = ['company','telephone','street','apt_suite','city','region_id','postcode','contract_number'];
+
+                if (requiredFields.includes(element.name)) {
+                    const shippingData = {'shippingData': {}};
+                    shippingData.shippingData[element.name] = element.value ;
+                    this.saveToCustomerSectionData(shippingData);
+                }
+            },
+            receiveCustomerData(data) {
+                if (data['request-quote']) {
+                    this.requestQuote = data['request-quote'];
+                }
+
+                if (data['directory-data']) {
+                    this.directoryData = data['directory-data'];
+                }
+
+                if (data['cart']) {
+                    this.cartData = data['cart'];
+                    this.requestQuote.cartItems = this.cartData;
+                }
+            },
+            getInquiryComment() {
+                if (this.requestQuote && this.requestQuote.inquiryComment) {
+                    return this.requestQuote.inquiryComment;
+                }
+
+                return null;
+            },
+            getCartItems() {
+                if (this.cartData && this.cartData.items) {
+                    return this.cartData.items
+                }
+
+                return null
+            },
+            getItemUom(item) {
+                let uom = '';
+                if (item.options) {
+                    item.options.forEach((option) => {
+                        let label = option.label.toLowerCase();
+                        if (label === 'unit of measure' || label === 'uom') {
+                            uom = option.value;
+                        }
+
+                        label = null;
+                    });
+                }
+                return uom;
+            },
+            saveToCustomerSectionData(data){
+                if (!data) {
+                    return;
+                }
+
+                const browserStorage = hyva.getBrowserStorage();
+                const sectionData = JSON.parse(browserStorage.getItem('mage-cache-storage'));
+
+                if (!sectionData['request-quote']) {
+                    sectionData['request-quote'] = {};
+                }
+
+                if (data.customer) {
+                    sectionData['request-quote'].customer = {...sectionData['request-quote'].customer, ...data.customer};
+                }
+
+                if (data.shippingData) {
+                    sectionData['request-quote'].shippingData = {...sectionData['request-quote'].shippingData, ...data.shippingData};
+                }
+
+                if (data.customItems) {
+                    sectionData['request-quote'].customItems = {...sectionData['request-quote'].customItems, ...data.customItems};
+                }
+
+                if (data.inquiryComment) {
+                    sectionData['request-quote'].inquiryComment = data.inquiryComment;
+                }
+
+                this.requestQuote = sectionData['request-quote'];
+                browserStorage.setItem('mage-cache-storage', JSON.stringify(sectionData));
+            },
+            getAdditionalItems()
+            {
+                if (this.requestQuote &&  this.requestQuote.customItems) {
+                    return this.requestQuote.customItems
+                }
+
+                return null;
+            },
+            addNewCustomItem() {
+                if (this.requestQuote &&  this.requestQuote.customItems) {
+                    let lastKey = 0;
+
+                    for(let key in this.requestQuote.customItems){
+                        if(this.requestQuote.customItems.hasOwnProperty(key)){
+                            lastKey = key;
+                        }
+                    }
+
+                    if (lastKey !== 0) {
+                        lastKey++;
+                    }
+
+                    this.requestQuote.customItems[lastKey] = {};
+                }
+
+                return null;
+            },
+            removeAdditionalItem(index) {
+                if (this.requestQuote &&  this.requestQuote.customItems) {
+                    delete this.requestQuote.customItems[index];
+
+                    const browserStorage = hyva.getBrowserStorage();
+                    const sectionData = JSON.parse(browserStorage.getItem('mage-cache-storage'));
+                    sectionData['request-quote'].customItems = this.requestQuote.customItems;
+                    browserStorage.setItem('mage-cache-storage', JSON.stringify(sectionData));
+                }
+                return null;
+            },
+            getAvailableRegions() {
+                const countryId = 'US';
+                let region = [];
+
+                if (
+                    countryId &&
+                    this.directoryData &&
+                    this.directoryData[countryId] &&
+                    this.directoryData[countryId].regions
+                ){
+                    region =  Object.keys(this.directoryData[countryId].regions).map(regionId => {
+                        return {
+                            id: regionId,
+                            code: this.directoryData[countryId].regions[regionId].code,
+                            name: this.directoryData[countryId].regions[regionId].name
+                        }
+                    });
+                }
+
+                return region;
+            },
+            eventListeners() {
+                return {
+                    ['@show-request-a-quote-modal.window'](event) {
+                        this.initModal(event);
+                    },
+                }
+            },
+            initModal(event) {
+                this.data = event.detail.data;
+                this.show('request-a-quote-dialog');
+            },
+            sendRequest() {
+                let data = this.requestQuote;
+                data = JSON.stringify(data);
+
+                hyva.postForm({
+                    action: this.url,
+                    data: {data:data}
+                });
+            },
+            submitQuoteRequest() {
+                if (this.$refs.createForm.reportValidity()) {
+                    this.sendRequest();
+                }
+            }
+        }
+    }
+</script>

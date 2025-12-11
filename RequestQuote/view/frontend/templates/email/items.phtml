@@ -1,0 +1,42 @@
+<?php
+/**
+ * @author    Trellis Team
+ * @copyright Copyright © 2024 Trellis (https://trellis.co)
+ */
+
+/**
+ * @var $block Trellis\RequestQuote\Block\Email\Items
+ * @var $escaper Magento\Framework\Escaper
+ */
+?>
+<?php $items = $block->getItems() ?>
+<?php if ($items) : ?>
+    <table class="email-items items-details">
+        <thead>
+        <tr>
+            <th class="item-sku">
+                <strong><?= $escaper->escapeHtml(__('SKU')) ?></strong>
+            </th>
+            <th class="item-description">
+                <strong><?= $escaper->escapeHtml(__('Description')) ?></strong>
+            </th>
+            <th class="item-uom">
+                <strong><?= $escaper->escapeHtml(__('UOM')) ?></strong>
+            </th>
+            <th class="item-qty">
+                <strong><?= $escaper->escapeHtml(__('QTY')) ?></strong>
+            </th>
+        </tr>
+        </thead>
+        <?php $i=1; foreach ($items as $item) : ?>
+            <tbody>
+                <tr class="<?= $i==1 ? 'first-row' : '' ?>" >
+                    <td><?= $item['sku'] ?? '' ?></td>
+                    <td><?= $item['name'] ?? ''?></td>
+                    <td><?= $item['uom'] ?? ''?></td>
+                    <td><?= $item['qty'] ?? ''?></td>
+                </tr>
+            </tbody>
+        <?php $i++; endforeach; ?>
+    </table>
+<?php endif; ?>

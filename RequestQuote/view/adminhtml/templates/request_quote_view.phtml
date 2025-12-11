@@ -1,0 +1,50 @@
+<?php
+/**
+ * @author    Trellis Team
+ * @copyright Copyright © 2024 Trellis (https://trellis.co)
+ */
+
+/** @var Magento\Backend\Block\Template $block */
+/** @var Trellis\RequestQuote\Api\Data\RequestQuoteInterface $requestQuote */
+$requestQuote = $block->getRequestQuote();
+?>
+
+<div class="container">
+    <div class="row">
+        <h3 style="margin-top:20px;"><?= __('Request Quote Data:') ?></h3>
+        <p><strong><?= __('Request Quote Id:') ?></strong> <?= $requestQuote->getId() ?></p>
+        <p><strong><?= __('Account Number:') ?></strong> <?= $requestQuote->getAccountNumber() ?></p>
+        <p><strong><?= __('Store Id:') ?></strong> <?= $requestQuote->getStoreId() ?></p>
+        <p><strong><?= __('Created At:') ?></strong> <?= $requestQuote->getCreatedAt() ?></p>
+        <hr />
+
+        <h3 style="margin-top:20px;"><?= __('Customer Data:') ?></h3>
+
+        <p><strong><?= __('First Name') ?></strong> <?= $requestQuote->getFirstname() ?></p>
+        <p><strong><?= __('Last Name:') ?></strong> <?= $requestQuote->getLastname() ?></p>
+        <p><strong><?= __('Email Address:') ?></strong> <?= $requestQuote->getEmail() ?></p>
+        <p><strong><?= __('Company Name:') ?></strong> <?= $requestQuote->getCompany() ?></p>
+        <p><strong><?= __('Phone Number:') ?></strong> <?= $requestQuote->getTelephone() ?></p>
+        <hr />
+
+        <h3 style="margin-top:20px;"><?= __('Address Data:') ?></h3>
+        <p><strong><?= __('Address:') ?></strong> <?= $requestQuote->getStreet() ?></p>
+        <p><strong><?= __('App/Suite:') ?></strong> <?= $requestQuote->getAptSuite() ?></p>
+        <p><strong><?= __('City:') ?></strong> <?= $requestQuote->getCity() ?></p>
+        <p><strong><?= __('State Id:') ?></strong> <?= $requestQuote->getRegionId() ?></p>
+        <p><strong><?= __('Zipcode:') ?></strong> <?= $requestQuote->getPostcode() ?></p>
+        <p><strong><?= __('State Contract Number:') ?></strong> <?= $requestQuote->getContractNumber() ?></p>
+        <hr />
+
+        <h3 style="margin-top:20px;"><?= __('Cart Items:') ?></h3>
+        <p><?= $requestQuote->getCartItems() ?></p>
+        <hr />
+
+        <h3 style="margin-top:20px;"><?= __('Additional Items:') ?></h3>
+        <p><?= $requestQuote->getAdditionalItems() ?></p>
+        <hr />
+
+        <h3 style="margin-top:20px;"><?= __('Inquiry Comment:') ?></h3>
+        <p><?= $requestQuote->getInquiryComment() ?></p>
+    </div>
+</div>

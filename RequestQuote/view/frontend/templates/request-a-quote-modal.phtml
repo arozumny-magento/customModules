@@ -1,0 +1,39 @@
+<?php
+/**
+ * @author    Trellis Team
+ * @copyright Copyright © 2024 Trellis (https://trellis.co)
+ */
+
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Hyva\Theme\ViewModel\Modal;
+use Hyva\Theme\Model\ViewModelRegistry;
+use Trellis\RequestQuote\ViewModel\RequestQuote;
+
+/**
+ * @var Template $block
+ * @var Escaper $escaper
+ * @var ViewModelRegistry $viewModels
+ * @var Modal $modalViewModel
+ * @var RequestQuote $settings
+ */
+$modalViewModel = $viewModels->require(Modal::class);
+$settings = $viewModels->require(RequestQuote::class);
+
+if ($settings->isRequestQuoteEnabled()):
+
+$requestQuoteModal = $modalViewModel->createModal()
+    ->withTemplate('Trellis_RequestQuote::modal/content.phtml')
+    ->withDialogRefName('request-a-quote-dialog')
+    ->addDialogClass('request-a-quote-dialog')
+    ->positionTop()
+    ->withAriaLabel($escaper->escapeHtml(__('Request a Quote')));
+?>
+
+<div x-data="hyva.modal()" x-ref="requestQuoteModal" class="requestQuoteModal">
+    <?= /** @noEscape */ $requestQuoteModal ?>
+</div>
+
+<?php endif;

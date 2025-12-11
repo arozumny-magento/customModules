@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author Trellis Team
+ * @copyright Copyright © Trellis (https://www.trellis.co)
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="product.info.form">
+            <block name="product.info.special.order.notice" class="Trellis\SpecialOrderNotice\Block\Message" template="Trellis_SpecialOrderNotice::product/view/special-order-notice-long.phtml" after="-"/>
+        </referenceBlock>
+    </body>
+</page>

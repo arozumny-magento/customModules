@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<!--
+/**
+* @author    Trellis Team
+* @copyright Copyright © 2024 Trellis (https://trellis.co)
+*/
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="trellis_request_quote" resource="default" engine="innodb" comment="Trellis Request A Quote">
+        <column xsi:type="smallint" name="request_id" unsigned="false" nullable="false" identity="true" comment="Entity ID"/>
+
+        <column xsi:type="varchar" name="account_number" nullable="false" length="255" comment="Account Number"/>
+        <column xsi:type="varchar" name="firstname" nullable="false" length="255" comment="First Name"/>
+        <column xsi:type="varchar" name="lastname" nullable="false" length="255" comment="Last Name"/>
+        <column xsi:type="varchar" name="email" nullable="false" length="255" comment="Email"/>
+        <column xsi:type="varchar" name="company" nullable="false" length="255" comment="Company Name"/>
+        <column xsi:type="varchar" name="telephone" nullable="false" length="255" comment="Phone Number"/>
+        <column xsi:type="varchar" name="street" nullable="false" length="255" comment="Address"/>
+        <column xsi:type="varchar" name="apt_suite" nullable="true" length="255" comment="Apt/Suite"/>
+        <column xsi:type="varchar" name="city" nullable="false" length="255" comment="City"/>
+        <column xsi:type="varchar" name="region_id" nullable="false" length="255" comment="State"/>
+        <column xsi:type="varchar" name="postcode" nullable="false" length="255" comment="Zipcode"/>
+        <column xsi:type="varchar" name="contract_number" nullable="true" length="255" comment="State Contract Number"/>
+        <column xsi:type="varchar" name="cart_items" nullable="false" length="255" comment="Cart Items"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Store ID"/>
+        <column xsi:type="json" name="additional_items" nullable="false" comment="Additional Items"/>
+        <column xsi:type="text" name="inquiry_comment" nullable="true" comment="Cart Items"/>
+
+        <column xsi:type="timestamp" name="creation_time" on_update="false" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Request Creation Time"/>
+        <column xsi:type="timestamp" name="update_time" on_update="true" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Request Modification Time"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="request_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="TRELLIS_REQUEST_QUOTE_STORE_ID_STORE_STORE_ID" table="trellis_request_quote"
+                    column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="TRELLIS_REQUEST_QUOTE_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+</schema>

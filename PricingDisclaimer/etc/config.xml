@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author Trellis Team
+ * @copyright Copyright © Trellis (https://www.trellis.co)
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <wen_customer_messaging>
+            <pricing_disclaimer>
+                <message>Item pricing, item availability, shipping and sales tax details are subject to change and will be determined once your order is finalized by our team.</message>
+            </pricing_disclaimer>
+        </wen_customer_messaging>
+    </default>
+</config>

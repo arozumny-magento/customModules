@@ -1,0 +1,43 @@
+<?php
+/**
+ * @author    Trellis Team
+ * @copyright Copyright © 2024 Trellis (https://trellis.co)
+ */
+
+/**
+ * @var $block Trellis\RequestQuote\Block\Email\AdditionalItems
+ * @var $escaper Magento\Framework\Escaper
+ */
+?>
+<?php $items = $block->getAdditionalItems() ?>
+<?php if ($items) : ?>
+    <h3><strong><?= __('Additional Items') ?></strong></h3>
+    <table class="email-items">
+        <thead>
+        <tr>
+            <th class="item-sku">
+                <strong><?= $escaper->escapeHtml(__('SKU/Part Number')) ?></strong>
+            </th>
+            <th class="item-description">
+                <strong><?= $escaper->escapeHtml(__('Item Manufacturer')) ?></strong>
+            </th>
+            <th class="item-uom">
+                <strong><?= $escaper->escapeHtml(__('Item Description / Additional Details')) ?></strong>
+            </th>
+            <th class="item-qty">
+                <strong><?= $escaper->escapeHtml(__('QTY')) ?></strong>
+            </th>
+        </tr>
+        </thead>
+        <?php $i=1; foreach ($items as $item) : ?>
+            <tbody>
+                <tr class="<?= $i==1 ? 'first-row' : '' ?>" >
+                    <td><?= $item['part_number'] ?></td>
+                    <td><?= $item['manufacturer'] ?></td>
+                    <td><?= $item['description'] ?></td>
+                    <td><?= $item['qty'] ?></td>
+                </tr>
+            </tbody>
+        <?php $i++; endforeach; ?>
+    </table>
+<?php endif; ?>

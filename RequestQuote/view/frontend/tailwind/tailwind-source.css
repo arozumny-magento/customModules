@@ -1,0 +1,166 @@
+.requestQuoteModal {
+    > div {
+        > div {
+            @apply max-h-[95%] top-0 bottom-0;
+        }
+    }
+}
+.request-a-quote-dialog {
+    @apply mx-6 w-full max-w-[44rem] mt-12 text-gray-700 px-4 py-6 max-h-full;
+
+    fieldset {
+        @apply my-4;
+
+        &:last-child {
+            @apply mb-0;
+        }
+    }
+
+    .fields {
+        @apply gap-4;
+    }
+
+    .field {
+        @apply w-full m-0;
+    }
+
+    label {
+        @apply hidden;
+    }
+
+    .form-input {
+        @apply w-full m-0 h-11;
+    }
+
+    .cart-items {
+        .heading {
+            @apply hidden;
+        }
+
+        .row-heading {
+            @apply flex font-semibold mb-1 text-sm;
+        }
+
+        .row {
+            @apply flex py-2 px-3 text-xs bg-slate-50 border-b border-slate-200 gap-3 flex-nowrap;
+        }
+
+        .sku-col {
+            @apply min-w-[70px];
+        }
+
+        .description-col {
+            @apply min-w-[93px];
+        }
+
+        span {
+            @apply w-1/4;
+        }
+    }
+
+    .additional-item {
+        @apply flex flex-wrap gap-3 mb-4;
+    }
+
+    .inquiry-comment {
+        @apply text-slate-800 h-40 px-3.5 py-2.5 border-slate-300 rounded w-full;
+
+        &:focus {
+            @apply border-transparent outline outline-4 outline-sky-300;
+        }
+    }
+
+    .submit-btn {
+        @apply mt-4 w-fit btn-primary;
+    }
+}
+
+
+/**
+//  Tablets Screens (@apply md: 768px)
+//  _____________________________________________
+//
+**/
+
+@media (min-width: 768px) {
+    .request-a-quote-dialog {
+        @apply px-6 py-8;
+
+        .cart-items {
+            .heading {
+                @apply flex py-2 font-semibold px-3 bg-slate-100 border-b border-slate-200 gap-4 flex-nowrap;
+            }
+
+            .row {
+                @apply gap-4 text-sm;
+            }
+
+            .row-heading {
+                @apply hidden;
+            }
+        }
+    }
+}
+
+
+/**
+//
+//  Desktop Screens (@apply lg: 1024px)
+//  _____________________________________________
+**/
+
+@media (min-width: 1024px) {
+    .request-a-quote-dialog {
+        @apply w-[44rem];
+
+        fieldset {
+            @apply my-6;
+        }
+
+        .fields {
+            > .field {
+                @apply max-w-[49%] flex-[48%];
+
+                &.full-width {
+                    @apply max-w-full flex-[auto];
+                }
+            }
+            .field-reserved {
+                @apply mb-0;
+            }
+        }
+
+        .submit-btn {
+            @apply mt-6;
+        }
+        .additional-item {
+            @apply mb-6;
+        }
+    }
+
+    .field-reserved {
+        .messages {
+            @apply hidden;
+        }
+    }
+}
+
+/**
+//
+//  Large Screens (@apply xl: 1280px)
+//  _____________________________________________
+**/
+
+@media (min-width: 1280px) {
+
+}
+
+/**
+//
+//  Large Screens (@apply 2xl: 1536px)
+//  _____________________________________________
+**/
+
+@media (min-width: 1536px) {
+
+}

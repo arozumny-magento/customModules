@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author    Trellis Team
+ * @copyright Copyright © 2024 Trellis (https://trellis.co)
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+    <referenceContainer name="cart.summary">
+        <block name="cart-request-a-quote-button" template="Trellis_RequestQuote::modal/button.phtml" after="-">
+            <arguments>
+                <argument name="is-cart-page" xsi:type="boolean">true</argument>
+            </arguments>
+        </block>
+    </referenceContainer>
+    </body>
+</page>

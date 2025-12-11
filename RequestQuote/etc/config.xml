@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author    Trellis Team
+ * @copyright Copyright © 2024 Trellis (https://trellis.co)
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <request_quote>
+            <form>
+                <enabled>1</enabled>
+                <captcha_enabled>0</captcha_enabled>
+                <email_template>request_quote_form_email_template</email_template>
+            </form>
+        </request_quote>
+        <recaptcha_frontend>
+            <type_for>
+                <request_quote/>
+            </type_for>
+        </recaptcha_frontend>
+    </default>
+</config>

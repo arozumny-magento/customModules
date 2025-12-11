@@ -1,0 +1,54 @@
+<?php
+/**
+ * @author    Trellis Team
+ * @copyright Copyright © 2024 Trellis (https://trellis.co)
+ */
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsSolid;
+use Magento\Framework\Escaper;
+use Trellis\RequestQuote\ViewModel\RequestQuote;
+
+/**
+ * @var Escaper $escaper
+ * @var ViewModelRegistry $viewModels
+ * @var HeroiconsSolid $heroicons
+ * @var RequestQuote $settings
+ */
+
+$heroicons = $viewModels->require(HeroiconsSolid::class);
+$settings = $viewModels->require(RequestQuote::class);
+
+if ($settings->isRequestQuoteEnabled()):
+
+$isCartPage = $this->getData('is-cart-page');
+if ($isCartPage):
+    $buttonClass = 'request-a-quote-btn btn btn-secondary w-full rounded-md text-lg leading-7 font-medium py-4 px-8 justify-center text-center';
+else:
+    $buttonClass = 'request-a-quote-btn btn btn-secondary max-w-fit rounded-md px-6 py-3 ml-3';
+endif;
+?>
+
+<button x-data="openRequestQuoteModal()"
+        @click="triggerModal($event)"
+        aria-label="<?= $escaper->escapeHtmlAttr(__('Request a Quote')) ?>"
+        title="<?= $escaper->escapeHtmlAttr(__('Request a Quote')) ?>"
+        class="<?= $buttonClass ?>"
+>
+    <?= $escaper->escapeHtmlAttr(__('Request a Quote')) ?>
+</button>
+
+<script>
+    function openRequestQuoteModal() {
+        return {
+            triggerModal(event) {
+                event.preventDefault();
+                this.$dispatch('show-request-a-quote-modal');
+            }
+        }
+    }
+</script>
+
+<?php endif;
